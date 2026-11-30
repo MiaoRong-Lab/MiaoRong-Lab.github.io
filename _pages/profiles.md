@@ -55,7 +55,7 @@ nav_order: 2
     </div>
   </article>
   <article class="gallery-card">
-    <div class="gallery-avatar">WYJ</div>
+    <div class="gallery-avatar">YJW</div>
     <h3>王蕴杰 / Yunjie Wang</h3>
     <div class="gallery-meta">M.S. Student · 2024–2027</div>
     <p>Dynamic constrained many-objective optimization.</p>
@@ -73,5 +73,10 @@ nav_order: 2
       <a href="{{ '/publications/#Tai%20Xiong' | relative_url }}">Papers</a>
       <a href="https://github.com/MiaoRong-Lab/AdaptiveStreamFL">Code</a>
     </div>
+  </article>
+  <article class="gallery-card">
+    <div class="gallery-avatar">JG</div>
+    <h3>高健 / Jian Gao</h3>
+    <div class="gallery-meta">M.S. Student · 2026–2029</div>
   </article>
 </div>
