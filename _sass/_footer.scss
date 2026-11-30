@@ -24,12 +24,42 @@ footer.fixed-bottom {
 }
 
 footer.sticky-bottom {
+  padding-block: 1.65rem max(1.65rem, env(safe-area-inset-bottom));
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  background: var(--lab-soft);
+  font-size: 0.84rem;
 
-  .container {
-    text-align: center;
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--global-text-color-light);
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .footer-brand {
+    color: var(--lab-heading);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+}
+
+@media (min-width: 768px) {
+  .footer-meta {
+    text-align: end;
   }
 }

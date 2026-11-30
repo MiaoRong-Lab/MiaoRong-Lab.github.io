@@ -1,84 +1,103 @@
 ---
 layout: default
 ---
-<div class="post about-page">
-  <section class="about-hero">
+<div class="about-page">
+  <section class="about-hero" aria-labelledby="lab-name">
     <div class="about-hero-copy">
-      <p class="about-kicker">Shanghai University · School of Mechatronic Engineering and Automation</p>
-      <h1 class="post-title">
-        {% if site.title == 'blank' %}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-          {{ site.last_name }}
-        {% else %}
-          {{ site.title }}
-        {% endif %}
-      </h1>
-      <p class="desc">{{ page.subtitle }}</p>
-      {% if page.hero_intro %}
-        <div class="about-hero-bio">{{ page.hero_intro | markdownify }}</div>
-      {% endif %}
+      <p class="about-affiliation">{{ page.affiliation }}</p>
+      <h1 id="lab-name" lang="en" translate="no">{{ site.title }}</h1>
+      <p class="about-name">{{ page.lab_name }}</p>
+      <div class="about-hero-bio">{{ page.hero_intro | markdownify }}</div>
+      <div class="about-actions">
+        <a class="lab-button" href="{{ '/publications/' | relative_url }}">浏览论文 <span aria-hidden="true">↗</span></a>
+        <a class="lab-link" href="#join">招生与合作 <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-
-    {% if page.profile %}
-      <aside class="about-hero-profile">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3 }}px, (min-width: 576px) 30vw, 95vw{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </aside>
-    {% endif %}
+    <div class="about-hero-art" aria-hidden="true">
+      {% include optimization-illustration.liquid %}
+    </div>
   </section>
 
-  <article class="about-content">
-    <div class="clearfix">{{ content }}</div>
+  {{ content }}
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">新闻</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
+  <div class="about-research-output">
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">代表性论文</a>
-      </h2>
-      {% include selected_papers.liquid %}
+      <section class="lab-section" aria-labelledby="selected-heading">
+        <div class="section-heading">
+          <h2 id="selected-heading">代表性论文</h2>
+          <a class="lab-link" href="{{ '/publications/' | relative_url }}">全部论文 <span aria-hidden="true">↗</span></a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
+    <div class="about-sidebar">
+      {% if page.announcements and page.announcements.enabled %}
+        <section class="lab-section" aria-labelledby="home-news">
+          <div class="section-heading">
+            <h2 id="home-news">课题组动态</h2>
+            <a class="lab-link" href="{{ '/news/' | relative_url }}">全部新闻 <span aria-hidden="true">↗</span></a>
+          </div>
+          {% include news.liquid limit=true %}
+        </section>
+      {% endif %}
 
-        <div class="contact-note">{{ site.contact_note }}</div>
+      {% if page.profile %}
+        <section class="lab-section about-profile" aria-labelledby="home-profile">
+          <div class="section-heading"><h2 id="home-profile">课题组负责人</h2></div>
+          <div class="profile-identity">
+            {% if page.profile.image %}
+              {% assign profile_image_path = page.profile.image | prepend: '/assets/img/' %}
+              <img src="{{ profile_image_path | relative_url }}" width="80" height="96" loading="lazy" alt="{{ page.profile.name }}">
+            {% endif %}
+            <div>
+              <h3>{{ page.profile.name }}</h3>
+              <p>{{ page.profile.role }}</p>
+              <a class="lab-link" href="{{ '/people/' | relative_url }}">课题组成员 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <p>{{ page.profile.bio }}</p>
+          <a class="lab-link" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+        </section>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="about-academic">
+    <section class="lab-section" aria-labelledby="projects-heading">
+      <div class="section-heading"><h2 id="projects-heading">科研项目</h2></div>
+      {{ page.projects | markdownify }}
+    </section>
+    <section class="lab-section" aria-labelledby="teaching-heading">
+      <div class="section-heading"><h2 id="teaching-heading">教学与服务</h2></div>
+      {{ page.teaching | markdownify }}
+    </section>
+  </div>
+
+  <section class="about-contact" aria-labelledby="join">
+    <div>
+      <h2 id="join" tabindex="-1">招生与合作</h2>
+      <p>{{ page.join }}</p>
+    </div>
+    <a class="lab-button" href="mailto:{{ site.data.socials.email }}">
+      {{- site.data.socials.email }}
+      <span aria-hidden="true">↗</span></a
+    >
+  </section>
+
+  <nav class="about-resources" aria-label="相关链接">
+    <a href="https://auto.shu.edu.cn/info/1342/73251.htm">上海大学教师主页</a>
+    <a href="https://dblp.org/pid/163/2637.html">DBLP 论文索引</a>
+    <a href="{{ '/people/' | relative_url }}">课题组成员</a>
+    <a href="{{ '/repositories/' | relative_url }}">开源代码</a>
+  </nav>
+
+  {% if page.latest_posts and page.latest_posts.enabled %}
+    <section class="lab-section" aria-labelledby="home-latest-posts">
+      <div class="section-heading">
+        <h2 id="home-latest-posts"><a href="{{ '/blog/' | relative_url }}">最新文章</a></h2>
       </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+      {% include latest_posts.liquid %}
+    </section>
+  {% endif %}
 </div>

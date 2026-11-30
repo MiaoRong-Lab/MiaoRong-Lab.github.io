@@ -1,4 +1,16 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="输入关键词筛选">
+  <div class="bibsearch" markdown="0">
+    <label for="bibsearch" class="bibsearch-label">筛选论文</label>
+    <input
+      type="search"
+      name="bibsearch"
+      id="bibsearch"
+      spellcheck="false"
+      autocomplete="off"
+      class="search bibsearch-form-input"
+      placeholder="作者、标题或期刊…"
+    >
+    <p class="bibsearch-empty" id="bibsearch-empty" role="status" hidden>未找到匹配的论文。可以试试其他关键词。</p>
+  </div>
 {% endif %}

@@ -1,11 +1,7 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  const normalizeSearchTerm = (searchTerm) =>
-    decodeURIComponent(searchTerm || "")
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, " ");
+  const normalizeSearchTerm = (searchTerm) => searchTerm.trim().toLowerCase().replace(/\s+/g, " ");
 
   // actual bibsearch logic
   const filterItems = (searchTerm) => {
@@ -48,10 +44,23 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("unloaded");
       }
     });
+    document.getElementById("bibsearch-empty").hidden = Boolean(document.querySelector(".bibliography > li:not(.unloaded)"));
   };
 
   const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)).trim(); // Remove the '#' character
+    let hashValue = window.location.hash.substring(1);
+    try {
+      hashValue = decodeURIComponent(hashValue);
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+    }
+    const publication = document.getElementById(hashValue)?.closest(".publication-card");
+    if (publication) {
+      document.getElementById("bibsearch").value = "";
+      filterItems("");
+      publication.scrollIntoView();
+      return;
+    }
     document.getElementById("bibsearch").value = hashValue;
     filterItems(hashValue);
   };

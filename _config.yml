@@ -53,14 +53,14 @@ external_services:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: false
 bib_search: true
 
 # Dimensions
-max_width: 930px
+max_width: 1220px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -460,7 +460,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Material+Icons&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
   highlightjs:
     integrity:
       css:
