@@ -6,6 +6,12 @@
 
 :root {
   color-scheme: light;
+  --lab-heading: #172b42;
+  --lab-soft: #edf3f7;
+  --lab-heading-rule: #8ba3b5;
+  --lab-button-hover: #173750;
+  --lab-radius: 0.3rem;
+  --lab-header-height: 69px;
   --global-bg-color: #{v.$white-color};
   --global-code-bg-color: #{v.$code-bg-color-light};
   --global-text-color: #{v.$body-text-color};
@@ -17,7 +23,7 @@
   --global-footer-text-color: #{v.$grey-color-light};
   --global-footer-link-color: #{v.$white-color};
   --global-distill-app-color: #{v.$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-divider-color: #d7e1e8;
   --global-card-bg-color: #{v.$white-color};
   --global-highlight-color: #{v.$shu-red-color};
   --global-back-to-top-bg-color: rgba(
@@ -76,19 +82,24 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{v.$grey-color-dark};
+  --lab-heading: #e9f2fa;
+  --lab-soft: #1a2d3e;
+  --lab-heading-rule: #527087;
+  --lab-button-hover: #d0e4f4;
+  --global-bg-color: #111d29;
   --global-code-bg-color: #{v.$code-bg-color-dark};
-  --global-text-color: #{v.$grey-color-light};
-  --global-text-color-light: #{v.$grey-color};
+  --global-text-color: #dbe7f0;
+  --global-text-color-light: #acc1d3;
   --global-theme-color: #{v.$deep-blue-color-light};
   --global-hover-color: #{v.$deep-blue-color-light};
-  --global-hover-text-color: #{v.$white-color};
+  --global-hover-text-color: #152c41;
   --global-footer-bg-color: #{v.$grey-color-light};
   --global-footer-text-color: #{v.$grey-color-dark};
   --global-footer-link-color: #{v.$black-color};
   --global-distill-app-color: #{v.$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{v.$grey-900};
+  --global-divider-color: #344a5d;
+  --global-card-bg-color: #172737;
+  --global-highlight-color: #f1aeac;
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$white-color, "red", v.$space: rgb)},
     #{color.channel(v.$white-color, "green", v.$space: rgb)},

@@ -25,13 +25,20 @@
     </div>
   </footer>
 {% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
+  <footer class="sticky-bottom" role="contentinfo">
     {% if site.newsletter.enabled %}
       {% include newsletter.liquid %}
     {% endif %}
 
-    <div class="container">
-      {{ footer_contents }}
+    <div class="container footer-inner">
+      <div>
+        <a class="footer-brand" href="{{ '/' | relative_url }}" lang="en" translate="no">{{ footer_owner | strip }}</a>
+        <p>上海大学机电工程与自动化学院</p>
+      </div>
+      <div class="footer-meta">
+        <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+        <p>{{ footer_contents }}</p>
+      </div>
     </div>
   </footer>
 {% endif %}

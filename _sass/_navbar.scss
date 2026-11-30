@@ -1,16 +1,3 @@
-/*******************************************************************************
- * Navigation bar and header customization
- ******************************************************************************/
-
-@use "variables" as v;
-
-.navbar {
-  box-shadow: none;
-  border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
-}
-
 .navbar .dropdown-menu,
 .btn-group.dropdown .dropdown-menu {
   background-color: var(--global-bg-color);
@@ -48,143 +35,148 @@
   }
 }
 
+.navbar {
+  min-height: var(--lab-header-height);
+  padding: 0;
+  box-shadow: none;
+  border-bottom: 1px solid var(--global-divider-color);
+  background: var(--global-bg-color);
+}
+
 .navbar.navbar-light {
-  a {
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    margin: 0;
+    color: var(--lab-heading);
+    font-size: clamp(1rem, 2vw, 1.17rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+
+    span {
+      color: inherit;
+    }
+
+    svg {
+      flex: 0 0 auto;
+      color: var(--global-theme-color);
+    }
+
     &:hover {
       text-decoration: none;
     }
   }
 
-  .navbar-brand {
-    color: var(--global-text-color);
-  }
-
   .navbar-nav .nav-item .nav-link {
-    color: var(--global-text-color);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.72rem;
+    color: var(--global-text-color-light);
+    font-size: 0.95rem;
+    font-weight: 550;
 
-    &:hover {
-      color: var(--global-hover-color);
+    &:hover,
+    &[aria-current="page"] {
+      color: var(--lab-heading);
     }
-  }
 
-  .navbar-nav .nav-item.active > .nav-link {
-    background-color: inherit;
-    font-weight: bolder;
-    color: var(--global-theme-color);
-
-    &:hover {
-      color: var(--global-hover-color);
-    }
-  }
-
-  .navbar-brand.social {
-    padding-bottom: 0;
-    padding-top: 0;
-    font-size: 1.7rem;
-
-    a {
-      img {
-        width: 1.7rem;
-        height: 1.7rem;
-        margin-bottom: 0.5rem;
-        // margin: 0.5rem;
-      }
-
-      svg {
-        width: 1.7rem;
-        height: 1.7rem;
-        margin-bottom: 0.5rem;
-
-        image {
-          width: 1.7rem;
-          height: 1.7rem;
-        }
-      }
-
-      i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
-      }
-
-      &:hover {
-        i::before {
-          color: var(--global-theme-color);
-        }
-      }
+    &[aria-current="page"] {
+      box-shadow: inset 0 -2px var(--global-highlight-color);
     }
   }
 }
 
-.navbar-toggler {
-  .icon-bar {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background-color: var(--global-text-color);
-    border-radius: 1px;
-    margin-bottom: 4px;
-    transition: all 0.2s;
-  }
-
-  .top-bar {
-    transform: rotate(45deg);
-    transform-origin: 10% 10%;
-  }
-
-  .middle-bar {
-    opacity: 0;
-  }
-
-  .bottom-bar {
-    transform: rotate(-45deg);
-    transform-origin: 10% 90%;
-  }
-}
-
-.navbar-toggler.collapsed {
-  .top-bar {
-    transform: rotate(0);
-  }
-
-  .middle-bar {
-    opacity: 1;
-  }
-
-  .bottom-bar {
-    transform: rotate(0);
-  }
-}
-
-#light-toggle {
-  padding: 0;
-  border: 0;
-  background-color: inherit;
-  color: var(--global-text-color);
-  /* Fix footprint to prevent navbar shifting when icon changes */
-  width: 2rem;
-  height: 2rem;
-  display: inline-flex;
+.nav-tools {
+  display: flex;
   align-items: center;
-  justify-content: center;
+  margin-inline-start: auto;
 
-  &:hover {
-    color: var(--global-hover-color);
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--lab-radius);
+    background: transparent;
+    color: var(--global-theme-color);
+    touch-action: manipulation;
+
+    &:hover {
+      background: var(--lab-soft);
+    }
+  }
+
+  .navbar.navbar-light & .navbar-toggler {
+    align-content: center;
+    gap: 4px;
+    color: var(--global-theme-color);
+  }
+
+  .icon-bar {
+    width: 17px;
+    height: 1.5px;
+    background: currentColor;
+    color: inherit;
   }
 }
 
-@media (min-width: 576px) {
-  #light-toggle {
-    transform: translateY(4px);
+@media (min-width: 768px) {
+  .nav-tools {
+    order: 1;
+    margin-inline-start: 0.65rem;
+    padding-inline-start: 0.45rem;
+    border-inline-start: 1px solid var(--global-divider-color);
+  }
+
+  .navbar-expand-md .nav-tools .navbar-toggler {
+    display: none;
   }
 }
 
-#search-toggle {
-  padding: 0;
-  border: 0;
-  background-color: inherit;
-  color: var(--global-text-color);
+@media (max-width: 767px) {
+  :root {
+    --lab-header-height: 60px;
+  }
 
-  &:hover {
-    color: var(--global-hover-color);
+  #navbar > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: calc(100% - 2 * clamp(1rem, 4vw, 3.5rem));
+    min-height: calc(var(--lab-header-height) - 1px);
+    margin-inline: auto;
+  }
+
+  .navbar-collapse {
+    grid-column: 1 / -1;
+    max-height: calc(100dvh - var(--lab-header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .navbar-nav {
+    padding: 0.3rem 0.12rem 0.65rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .navbar.navbar-light .navbar-nav .nav-item .nav-link[aria-current="page"] {
+    background: var(--lab-soft);
+    box-shadow: inset 2px 0 var(--global-highlight-color);
+  }
+}
+
+@media (max-width: 359px) {
+  .navbar.navbar-light .navbar-brand {
+    gap: 0.4rem;
+    font-size: 0.875rem;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
 }

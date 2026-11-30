@@ -61,7 +61,7 @@ progress {
   /* Positioning */
   position: fixed;
   left: 0;
-  top: 56px;
+  top: calc(var(--lab-header-height) - 1px);
   z-index: 10;
 
   /* Dimensions */
@@ -99,7 +99,7 @@ progress::-moz-progress-bar {
   width: 100%;
   background-color: transparent;
   position: fixed;
-  top: 56px;
+  top: calc(var(--lab-header-height) - 1px);
   left: 0;
   height: 5px;
   display: block;
@@ -114,12 +114,14 @@ progress::-moz-progress-bar {
 
 // Themes transition
 
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
+@media (prefers-reduced-motion: no-preference) {
+  html.transition,
+  html.transition * {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
 }
 
 // Copy button

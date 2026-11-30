@@ -11,7 +11,7 @@ nav_order: 2
 
 <div class="people-gallery people-gallery-featured">
   <article class="gallery-card">
-    <img class="gallery-photo" src="{{ '/assets/img/rong.jpg' | relative_url }}" alt="Miao Rong">
+    <img class="gallery-photo" src="{{ '/assets/img/rong.jpg' | relative_url }}" width="128" height="154" alt="荣淼">
     <h3>荣淼 / Miao Rong</h3>
     <div class="gallery-meta">Lecturer · Master Supervisor</div>
     <p>Intelligent optimization and control methods.</p>
