@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-新闻",
           title: "新闻",
-          description: "",
+          description: "荣淼课题组的学术动态与资源更新。",
           section: "Navigation",
           handler: () => {
             window.location.href = "/news/";
