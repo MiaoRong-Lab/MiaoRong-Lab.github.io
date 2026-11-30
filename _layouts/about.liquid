@@ -13,55 +13,48 @@ layout: default
         <a class="lab-link" href="#join">招生与合作 <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div class="about-hero-art" aria-hidden="true">
-      {% include optimization-illustration.liquid %}
-    </div>
+    {% if page.profile %}
+      <aside class="about-hero-profile" aria-label="课题组负责人">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: '/assets/img/' %}
+          <img
+            src="{{ profile_image_path | relative_url }}"
+            width="218"
+            height="231"
+            fetchpriority="high"
+            alt="{{ page.profile.name }}"
+          >
+        {% endif %}
+        <div class="about-hero-profile-info">
+          <h2>{{ page.profile.name }}</h2>
+          <p>{{ page.profile.bio }}</p>
+          <a class="lab-link" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+        </div>
+      </aside>
+    {% endif %}
   </section>
 
   {{ content }}
 
-  <div class="about-research-output">
-    {% if page.selected_papers %}
-      <section class="lab-section" aria-labelledby="selected-heading">
-        <div class="section-heading">
-          <h2 id="selected-heading">代表性论文</h2>
-          <a class="lab-link" href="{{ '/publications/' | relative_url }}">全部论文 <span aria-hidden="true">↗</span></a>
-        </div>
-        {% include selected_papers.liquid %}
-      </section>
-    {% endif %}
+  {% if page.selected_papers %}
+    <section class="lab-section about-research-output" aria-labelledby="selected-heading">
+      <div class="section-heading">
+        <h2 id="selected-heading">代表性论文</h2>
+        <a class="lab-link" href="{{ '/publications/' | relative_url }}">全部论文 <span aria-hidden="true">↗</span></a>
+      </div>
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
 
-    <div class="about-sidebar">
-      {% if page.announcements and page.announcements.enabled %}
-        <section class="lab-section" aria-labelledby="home-news">
-          <div class="section-heading">
-            <h2 id="home-news">课题组动态</h2>
-            <a class="lab-link" href="{{ '/news/' | relative_url }}">全部新闻 <span aria-hidden="true">↗</span></a>
-          </div>
-          {% include news.liquid limit=true %}
-        </section>
-      {% endif %}
-
-      {% if page.profile %}
-        <section class="lab-section about-profile" aria-labelledby="home-profile">
-          <div class="section-heading"><h2 id="home-profile">课题组负责人</h2></div>
-          <div class="profile-identity">
-            {% if page.profile.image %}
-              {% assign profile_image_path = page.profile.image | prepend: '/assets/img/' %}
-              <img src="{{ profile_image_path | relative_url }}" width="80" height="96" loading="lazy" alt="{{ page.profile.name }}">
-            {% endif %}
-            <div>
-              <h3>{{ page.profile.name }}</h3>
-              <p>{{ page.profile.role }}</p>
-              <a class="lab-link" href="{{ '/people/' | relative_url }}">课题组成员 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <p>{{ page.profile.bio }}</p>
-          <a class="lab-link" href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-        </section>
-      {% endif %}
-    </div>
-  </div>
+  {% if page.announcements and page.announcements.enabled %}
+    <section class="lab-section about-announcements" aria-labelledby="home-news">
+      <div class="section-heading">
+        <h2 id="home-news">课题组动态</h2>
+        <a class="lab-link" href="{{ '/news/' | relative_url }}">全部新闻 <span aria-hidden="true">↗</span></a>
+      </div>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
 
   <div class="about-academic">
     <section class="lab-section" aria-labelledby="projects-heading">
@@ -79,10 +72,7 @@ layout: default
       <h2 id="join" tabindex="-1">招生与合作</h2>
       <p>{{ page.join }}</p>
     </div>
-    <a class="lab-button" href="mailto:{{ site.data.socials.email }}">
-      {{- site.data.socials.email }}
-      <span aria-hidden="true">↗</span></a
-    >
+    <a class="lab-button" href="mailto:{{ site.data.socials.email }}">邮件联系 <span aria-hidden="true">↗</span></a>
   </section>
 
   <nav class="about-resources" aria-label="相关链接">

@@ -8,14 +8,13 @@ hero_intro: >
   课题组围绕复杂动态环境中的智能优化与控制问题开展研究，关注优化理论、算法设计及其在能源系统、智能控制和工业信息化中的应用。
 profile:
   name: 荣淼 / Miao Rong
-  role: 讲师、硕士生导师
   image: rong.jpg
-  bio: 荣淼，博士，上海大学机电工程与自动化学院讲师、硕士生导师。
+  bio: 博士，上海大学机电工程与自动化学院讲师、硕士生导师。
 
 selected_papers: true
 
 announcements:
-  enabled: true
+  enabled: false
   scrollable: false
   limit: 1
 
