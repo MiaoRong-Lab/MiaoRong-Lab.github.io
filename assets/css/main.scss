@@ -12,6 +12,7 @@
 @use "variables" with (
   $max-content-width: {{ site.max_width | default:  "930px" }}
 );
+@use "local-fonts";
 
 /* Your project partials — convert these files to `@use "variables";`
    (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
