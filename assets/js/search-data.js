@@ -23,13 +23,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/people/";
           },
-        },{id: "nav-新闻",
-          title: "新闻",
-          description: "荣淼课题组的学术动态与资源更新。",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/news/";
-          },
         },{id: "nav-代码",
           title: "代码",
           description: "代码、数据和复现实验材料。",
@@ -37,13 +30,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/repositories/";
           },
-        },{id: "news-our-website-is-launched",
-          title: 'Our website is launched!',
-          description: "",
-          section: "News",},{id: "news-research-code-repositories-are-now-available",
-          title: 'Research code repositories are now available.',
-          description: "",
-          section: "News",},{
+        },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
