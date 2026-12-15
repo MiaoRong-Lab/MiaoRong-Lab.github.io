@@ -25,6 +25,11 @@
 {% assign seo_title = page.seo_title | default: default_title %}
 {% assign description = page.description | default: site.description | strip %}
 <title>{{ seo_title | escape }}</title>
+{% if page.lang %}
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_path | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_path | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ zh_path | absolute_url }}">
+{% endif %}
 {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{{ description | escape }}">
@@ -49,7 +54,7 @@
   {% if page.og_image or site.og_image %}
     <meta property="og:image" content="{{ page.og_image | default: site.og_image | absolute_url | escape }}">
   {% endif %}
-  <meta property="og:locale" content="{{ site.lang | replace: '-', '_' }}">
+  <meta property="og:locale" content="{% if locale == 'en' %}en_US{% else %}zh_CN{% endif %}">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
@@ -64,18 +69,18 @@
   {% endif %}
 {% endif %}
 
-{% if site.serve_schema_org and page.url == '/' %}
+{% if site.serve_schema_org and page.url == home %}
   {% assign leader = site.data.members.leader %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ResearchOrganization",
       "name": {{ page.lab_name | jsonify }},
-      "alternateName": {{ site.title | jsonify }},
-      "url": {{ '/' | absolute_url | jsonify }},
+      "alternateName": {% if locale == 'en' %}"荣淼课题组"{% else %}{{ site.title | jsonify }}{% endif %},
+      "url": {{ home | absolute_url | jsonify }},
       "description": {{ description | jsonify }},
       "email": {{ site.data.socials.email | jsonify }},
-      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "上海大学"},
+      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "{% if locale == 'en' %}Shanghai University{% else %}上海大学{% endif %}"},
       "member": {
         "@type": "Person",
         "name": {{ leader.zh | jsonify }},

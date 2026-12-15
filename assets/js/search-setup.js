@@ -25,7 +25,7 @@ async function openSearchModal() {
     ninjaKeys.open();
   } catch (error) {
     console.error("Could not open site search", error);
-    window.alert("搜索加载失败，请刷新页面后重试。");
+    window.alert(document.documentElement.lang === "en" ? "Search failed to load. Please refresh the page." : "搜索加载失败，请刷新页面后重试。");
   } finally {
     loadingSearch = false;
     searchButton.removeAttribute("aria-busy");

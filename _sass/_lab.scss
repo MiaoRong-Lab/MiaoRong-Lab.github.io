@@ -453,3 +453,24 @@
     gap: 0.5rem;
   }
 }
+
+html[lang="en"] .about-hero-bio {
+  margin-top: 1.2rem;
+}
+
+html[lang="en"] .research-grid h3 {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  html[lang="en"] .research-grid {
+    grid-template-columns: 1fr;
+    li {
+      border-inline-end: 0;
+    }
+    li + li {
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+}

@@ -1,4 +1,5 @@
 ---
+lang: zh-CN
 seo_title: "学术论文 | 荣淼课题组 | 上海大学"
 layout: page
 permalink: /publications/
@@ -8,10 +9,4 @@ nav: true
 nav_order: 1
 ---
 
-{% include bib_search.liquid %}
-
-<div class="publications">
-
-{% bibliography --group_by year --group_order descending %}
-
-</div>
+{% include lab_publications.liquid %}

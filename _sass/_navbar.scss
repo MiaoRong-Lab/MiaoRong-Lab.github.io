@@ -180,3 +180,35 @@
     }
   }
 }
+
+.nav-tools .language-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 44px;
+  color: var(--global-theme-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--lab-radius);
+  &:hover {
+    background: var(--lab-soft);
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-tools button,
+  .nav-tools .language-link {
+    min-width: 36px;
+    width: 36px;
+  }
+  .navbar.navbar-light .navbar-brand {
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .navbar.navbar-light .navbar-nav .nav-item .nav-link {
+    padding-inline: 0.4rem;
+  }
+}

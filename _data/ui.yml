@@ -1,0 +1,60 @@
+zh-CN:
+  home: 首页
+  nav: 主导航
+  skip: 跳至正文
+  search: 搜索
+  theme: 切换主题
+  menu: 导航菜单
+  prompt: 输入关键词搜索
+  affiliation: 上海大学机电工程与自动化学院
+  browse: 浏览论文
+  join: 招生与合作
+  leader: 课题组负责人
+  selected: 代表性论文
+  all: 全部论文
+  projects: 科研项目
+  teaching: 教学与服务
+  contact: 邮件联系
+  resources: 相关链接
+  faculty: 上海大学教师主页
+  dblp: DBLP 论文索引
+  members: 课题组成员
+  code: 开源代码
+  filter: 筛选论文
+  hint: 中英文姓名、标题、关键词…
+  year: 发表年份
+  years: 全部年份
+  venue: 期刊或会议
+  venues: 全部期刊与会议
+  clear: 清空筛选
+  research: 研究方向
+en:
+  home: Home
+  nav: Main navigation
+  skip: Skip to content
+  search: Search
+  theme: Change theme
+  menu: Navigation menu
+  prompt: Search pages and commands
+  affiliation: School of Mechatronic Engineering and Automation, Shanghai University
+  browse: Publications
+  join: Join us & collaborate
+  leader: Lab head
+  selected: Selected publications
+  all: View all
+  projects: Research funding
+  teaching: Teaching & service
+  contact: Email us
+  resources: Related links
+  faculty: Faculty profile (Chinese)
+  dblp: Publications on DBLP
+  members: Lab members
+  code: Research code
+  filter: Filter publications
+  hint: Author, title or keyword…
+  year: Publication year
+  years: All years
+  venue: Journal or conference
+  venues: All venues
+  clear: Clear filters
+  research: Research areas
