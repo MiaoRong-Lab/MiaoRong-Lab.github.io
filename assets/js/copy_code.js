@@ -1,3 +1,8 @@
+const clipboardIcon =
+  '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5H5v16h14V5h-3M8 3h8v5H8z"/></svg>';
+const copiedIcon =
+  '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 12 5 5L20 6"/></svg>';
+
 // create element for copy button in code blocks
 var codeBlocks = document.querySelectorAll("pre");
 codeBlocks.forEach(function (codeBlock) {
@@ -17,7 +22,7 @@ codeBlocks.forEach(function (codeBlock) {
     copyButton.type = "button";
     copyButton.ariaLabel = "Copy code to clipboard";
     copyButton.innerText = "Copy";
-    copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
+    copyButton.innerHTML = clipboardIcon;
 
     // get code from code block and copy to clipboard
     copyButton.addEventListener("click", function () {
@@ -34,12 +39,12 @@ codeBlocks.forEach(function (codeBlock) {
       }
       window.navigator.clipboard.writeText(code);
       copyButton.innerText = "Copied";
-      copyButton.innerHTML = '<i class="fa-solid fa-clipboard-check"></i>';
+      copyButton.innerHTML = copiedIcon;
       var waitFor = 3000;
 
       setTimeout(function () {
         copyButton.innerText = "Copy";
-        copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
+        copyButton.innerHTML = clipboardIcon;
       }, waitFor);
     });
 
