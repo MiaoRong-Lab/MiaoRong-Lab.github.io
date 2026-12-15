@@ -4,7 +4,9 @@
     <article class="repo-card">
       <h3>{{ repo.name | escape }}</h3>
       <div class="repo-kicker">{{ repo.details | escape }}</div>
-      <p>{{ repo.description | escape }}</p>
+      <p>
+        {% if page.lang == 'en' %}{{ repo.description | escape }}{% else %}{{ repo.description_zh | default: repo.description | escape }}{% endif %}
+      </p>
       {% assign url = 'https://github.com/MiaoRong-Lab/' | append: repo.name %}
       {% assign key = url | downcase %}
       <div class="repo-links">
