@@ -30,7 +30,9 @@ docker compose up -d
 
 - 首页内容：`_pages/about.md`
 - 论文列表：`_bibliography/papers.bib`
-- 新闻动态：`_news/`
+- 成员信息和中英文姓名在 `_data/members.yml` 中维护。填写 `papers: true` 显示论文入口，`repo` 填课题组的仓库名。
+- 代码页使用 `_data/repositories.yml`，每条记录包含 `name`、`details` 和 `description`。
+- 新闻保留原链接，默认不加入站点地图。
 - 图片资源：`assets/img/`
 - 全站配置：`_config.yml`
 - 样式调整：`_sass/`
@@ -44,3 +46,9 @@ GitHub Pages 设置中保持：
 - Source: `Deploy from a branch`
 - Branch: `gh-pages`
 - Folder: `/root`
+
+## 发布前检查
+
+在论文页面输入成员的中文或英文姓名，选择年份和期刊或会议，复制网址后重新打开即可验证筛选结果。旧的作者和论文锚点链接仍然有效。
+
+Jekyll 构建结束时，`_plugins/check_lab_site.rb` 会检查 BibTeX 解析、必填字段、重复键和 DOI，以及生成页面的站内文件、锚点和重复论文按钮。检查失败会阻止本次发布。外部出版社链接的有效性仍需人工核对。

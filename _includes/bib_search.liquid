@@ -1,16 +1,24 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <div class="bibsearch" markdown="0">
+  <div class="bibsearch" markdown="0" hidden data-members="{{ site.data.members | jsonify | escape }}">
     <label for="bibsearch" class="bibsearch-label">筛选论文</label>
-    <input
-      type="search"
-      name="bibsearch"
-      id="bibsearch"
-      spellcheck="false"
-      autocomplete="off"
-      class="search bibsearch-form-input"
-      placeholder="作者、标题或期刊…"
-    >
-    <p class="bibsearch-empty" id="bibsearch-empty" role="status" hidden>未找到匹配的论文。可以试试其他关键词。</p>
+    <div class="paper-filters">
+      <input
+        id="bibsearch"
+        type="search"
+        spellcheck="false"
+        autocomplete="off"
+        class="search bibsearch-form-input"
+        placeholder="中英文姓名、标题、关键词…"
+      >
+      <select id="paper-year" aria-label="发表年份">
+        <option value="">全部年份</option>
+      </select>
+      <select id="paper-venue" aria-label="期刊或会议">
+        <option value="">全部期刊与会议</option>
+      </select>
+      <button type="button" id="paper-clear">清空筛选</button>
+    </div>
+    <p class="bibsearch-empty" id="paper-count" role="status"></p>
   </div>
 {% endif %}

@@ -1,79 +1,93 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const normalizeSearchTerm = (searchTerm) => searchTerm.trim().toLowerCase().replace(/\s+/g, " ");
-
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    searchTerm = normalizeSearchTerm(searchTerm);
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
-
-    // Highlight when possible, but use normalized text for filtering so author names
-    // still match when the template inserts line breaks between first/last names.
-    if (CSS.highlights) {
-      highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-    }
-    document.querySelectorAll(".bibliography > li").forEach((element) => {
-      const text = normalizeSearchTerm(element.textContent);
-      if (text.indexOf(searchTerm) == -1) {
-        element.classList.add("unloaded");
-      }
-    });
-
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
-
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
-    });
-    document.getElementById("bibsearch-empty").hidden = Boolean(document.querySelector(".bibliography > li:not(.unloaded)"));
-  };
-
-  const updateInputField = () => {
-    let hashValue = window.location.hash.substring(1);
-    try {
-      hashValue = decodeURIComponent(hashValue);
-    } catch (error) {
-      if (!(error instanceof URIError)) throw error;
-    }
-    const publication = document.getElementById(hashValue)?.closest(".publication-card");
-    if (publication) {
-      document.getElementById("bibsearch").value = "";
-      filterItems("");
-      publication.scrollIntoView();
-      return;
-    }
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = normalizeSearchTerm(this.value);
-    timeoutId = setTimeout(() => filterItems(searchTerm), 300);
-  });
-
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
-
-  updateInputField(); // Update filter when page loads
+const controls = document.querySelector(".bibsearch");
+const input = document.getElementById("bibsearch");
+const year = document.getElementById("paper-year");
+const venue = document.getElementById("paper-venue");
+const reset = document.getElementById("paper-clear");
+const normalize = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");
+const { leader, students } = JSON.parse(controls.dataset.members);
+const aliases = [leader, ...students].map(({ zh, en }) => [zh, normalize(en)]);
+const papers = Array.from(document.querySelectorAll("ol.bibliography > li"), (item) => {
+  const card = item.querySelector(".publication-card");
+  const authors = normalize(card.querySelector(".author").textContent);
+  const names = aliases.filter(([zh, en]) => authors.includes(zh) || authors.includes(en)).flat();
+  return { item, ...card.dataset, text: normalize([card.textContent, ...names].join(" ")) };
 });
+
+function addOptions(select, key) {
+  const values = [...new Set(papers.map((paper) => paper[key]).filter(Boolean))];
+  values.sort((a, b) => (key === "year" ? Number(b) - Number(a) : a.localeCompare(b)));
+  for (const value of values) select.add(new Option(value, value));
+}
+addOptions(year, "year");
+addOptions(venue, "venue");
+
+function filter() {
+  const query = normalize(input.value);
+  let count = 0;
+  for (const paper of papers) {
+    const match = (!year.value || year.value === paper.year) && (!venue.value || venue.value === paper.venue) && paper.text.includes(query);
+    paper.item.hidden = !match;
+    if (match) count++;
+  }
+  for (const list of document.querySelectorAll("ol.bibliography")) {
+    list.hidden = !list.querySelector("li:not([hidden])");
+    const heading = list.previousElementSibling;
+    if (heading?.matches("h2.bibliography")) heading.hidden = list.hidden;
+  }
+  reset.disabled = !query && !year.value && !venue.value;
+  document.getElementById("paper-count").textContent = count ? `显示 ${count} / ${papers.length} 篇论文` : "未找到匹配的论文，请调整筛选条件。";
+  highlightSearchTerm({ search: query, selector: ".bibliography > li:not([hidden])" });
+}
+
+function update() {
+  const url = new URL(location.href);
+  for (const [name, value] of [
+    ["q", input.value.trim()],
+    ["year", year.value],
+    ["venue", venue.value],
+  ]) {
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  }
+  url.hash = "";
+  history.replaceState(history.state, "", url);
+  filter();
+}
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  // Keep old author links and direct links to a paper working.
+  let hash = location.hash.slice(1);
+  try {
+    hash = decodeURIComponent(hash);
+  } catch {
+    // Preserve a literal percent sign in legacy links.
+  }
+  const target = document.getElementById(hash);
+  const card = target?.closest(".publication-card");
+  input.value = hash ? (target ? "" : hash) : params.get("q") || "";
+  year.value = hash ? "" : params.get("year") || "";
+  venue.value = hash ? "" : params.get("venue") || "";
+  if (!year.value) year.selectedIndex = 0;
+  if (!venue.value) venue.selectedIndex = 0;
+  filter();
+  card?.scrollIntoView();
+}
+
+input.addEventListener("input", (event) => {
+  if (!event.isComposing) update();
+});
+input.addEventListener("compositionend", update);
+year.addEventListener("change", update);
+venue.addEventListener("change", update);
+reset.addEventListener("click", () => {
+  input.value = year.value = venue.value = "";
+  update();
+  input.focus();
+});
+window.addEventListener("hashchange", restore);
+window.addEventListener("popstate", restore);
+controls.hidden = false;
+restore();

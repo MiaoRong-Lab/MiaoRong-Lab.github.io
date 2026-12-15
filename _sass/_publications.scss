@@ -163,19 +163,8 @@
   font-weight: 600;
 }
 
-#bibsearch.bibsearch-form-input {
-  width: min(100%, 32rem);
-  min-height: 46px;
-  margin: 0;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--lab-heading-rule);
-  border-radius: var(--lab-radius);
-  background: var(--global-bg-color);
-  color: var(--global-text-color);
-
-  &::placeholder {
-    color: var(--global-text-color-light);
-  }
+#bibsearch::placeholder {
+  color: var(--global-text-color-light);
 }
 
 .bibsearch-empty {
@@ -194,4 +183,47 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.45rem;
   }
+}
+
+.paper-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem 13rem auto;
+  gap: 0.65rem;
+
+  #bibsearch,
+  select,
+  button {
+    min-width: 0;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.55rem 0.75rem;
+    font-size: 1rem;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    border: 1px solid var(--lab-heading-rule);
+    border-radius: var(--lab-radius);
+  }
+  button {
+    color: var(--global-theme-color);
+    font-weight: 600;
+    &:disabled {
+      opacity: 0.6;
+    }
+    &:enabled:hover {
+      background: var(--lab-soft);
+    }
+  }
+  @media (max-width: 850px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    #bibsearch {
+      grid-column: 1 / -1;
+    }
+    button {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.publication-card {
+  scroll-margin-top: 6rem;
 }
