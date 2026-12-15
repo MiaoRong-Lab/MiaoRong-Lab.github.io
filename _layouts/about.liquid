@@ -8,7 +8,7 @@ layout: default
   <section class="about-hero" aria-labelledby="lab-name">
     <div class="about-hero-copy">
       <p class="about-affiliation">{{ ui.affiliation }}</p>
-      <h1 id="lab-name" lang="en" translate="no">{{ site.title }}</h1>
+      <h1 id="lab-name" lang="en" translate="no">{{ site.title | escape | replace: ' Lab', ' <span>Lab</span>' }}</h1>
       {% unless page.lang == 'en' %}
         <p class="about-name">{{ page.lab_name }}</p>
       {% endunless %}
@@ -48,6 +48,9 @@ layout: default
   <section class="lab-section research-section" aria-labelledby="research-heading">
     <div class="section-heading">
       <h2 id="research-heading">{{ ui.research }}</h2>
+      {% unless page.lang == 'en' %}
+        <small lang="en">{{ site.data.ui.en.research }}</small>
+      {% endunless %}
     </div>
     <ul class="research-grid">
       {% for topic in site.data.research %}
