@@ -72,6 +72,18 @@
       font-size: clamp(1rem, 1.4vw, 1.17rem);
       font-weight: 650;
       line-height: 1.45;
+      overflow-wrap: anywhere;
+
+      a {
+        color: inherit;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--global-highlight-color);
+          text-decoration: underline;
+          text-underline-offset: 0.18em;
+        }
+      }
     }
 
     .author,
@@ -106,7 +118,7 @@
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 0.3rem;
+      gap: 0.15rem 0.5rem;
       margin-top: 0.2rem;
 
       .btn {

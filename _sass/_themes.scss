@@ -6,26 +6,26 @@
 
 :root {
   color-scheme: light;
-  --lab-heading: #172b42;
-  --lab-soft: #edf3f7;
-  --lab-heading-rule: #8ba3b5;
-  --lab-button-hover: #173750;
-  --lab-radius: 0.3rem;
+  --lab-heading: #102f43;
+  --lab-soft: #efece2;
+  --lab-heading-rule: #102f43;
+  --lab-button-hover: #28495b;
+  --lab-radius: 0.125rem;
   --lab-header-height: 69px;
-  --global-bg-color: #{v.$white-color};
+  --global-bg-color: #faf8f2;
   --global-code-bg-color: #{v.$code-bg-color-light};
-  --global-text-color: #{v.$body-text-color};
-  --global-text-color-light: #{v.$body-text-color-light};
-  --global-theme-color: #{v.$deep-blue-color};
-  --global-hover-color: #{v.$deep-blue-color};
+  --global-text-color: #193647;
+  --global-text-color-light: #455663;
+  --global-theme-color: #102f43;
+  --global-hover-color: #994129;
   --global-hover-text-color: #{v.$white-color};
   --global-footer-bg-color: #{v.$grey-color-dark};
   --global-footer-text-color: #{v.$grey-color-light};
   --global-footer-link-color: #{v.$white-color};
   --global-distill-app-color: #{v.$grey-color};
-  --global-divider-color: #d7e1e8;
+  --global-divider-color: #d6d5ce;
   --global-card-bg-color: #{v.$white-color};
-  --global-highlight-color: #{v.$shu-red-color};
+  --global-highlight-color: #994129;
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$black-color, "red", v.$space: rgb)},
     #{color.channel(v.$black-color, "green", v.$space: rgb)},

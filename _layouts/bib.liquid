@@ -47,7 +47,17 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title" itemprop="name">{{ entry.title }}</div>
+    {% assign paper_url = entry.html | default: entry.url %}
+    {% if entry.doi %}
+      {% assign paper_url = entry.doi | prepend: 'https://doi.org/' %}
+    {% endif %}
+    <div class="title" itemprop="name">
+      {% if paper_url %}
+        <a href="{{ paper_url | escape }}" itemprop="url">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </div>
     <meta itemprop="datePublished" content="{{ entry.year }}">
     {% for person in entry.author_array %}
       {% capture person_name %}{{ person.first }} {{ person.last }}{% endcapture %}
