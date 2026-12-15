@@ -392,6 +392,18 @@
   padding: 1.3rem 0 0.8rem;
   border-top: 1px solid var(--global-divider-color);
 
+  .repo-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: auto;
+
+    a + a {
+      color: var(--global-highlight-color);
+    }
+  }
+
   .repo-kicker {
     color: var(--global-text-color-light);
     font-size: 0.82rem;
@@ -415,7 +427,6 @@
     align-items: center;
     gap: 0.4rem;
     min-height: 44px;
-    margin-top: auto;
     font-size: 0.9rem;
     font-weight: 600;
 

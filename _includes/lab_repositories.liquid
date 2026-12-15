@@ -1,10 +1,21 @@
+{% assign ui = site.data.ui[page.lang] %}
 <div class="repo-gallery" markdown="0">
   {% for repo in site.data.repositories %}
     <article class="repo-card">
       <h3>{{ repo.name | escape }}</h3>
       <div class="repo-kicker">{{ repo.details | escape }}</div>
       <p>{{ repo.description | escape }}</p>
-      <a href="https://github.com/MiaoRong-Lab/{{ repo.name | escape }}" aria-label="GitHub · {{ repo.name | escape }}">GitHub</a>
+      {% assign url = 'https://github.com/MiaoRong-Lab/' | append: repo.name %}
+      {% assign key = url | downcase %}
+      <div class="repo-links">
+        <a href="{{ url | escape }}" aria-label="GitHub · {{ repo.name | escape }}">GitHub</a>
+        {% for paper in site.data.papers_by_code[key] %}
+          <a href="https://doi.org/{{ paper.doi | escape }}" aria-label="{{ ui.paper_link }} · {{ paper.title | escape }}">
+            {{- ui.paper_link -}}
+            {%- if forloop.length > 1 %} {{ forloop.index }}{% endif -%}
+          </a>
+        {% endfor %}
+      </div>
     </article>
   {% endfor %}
 </div>

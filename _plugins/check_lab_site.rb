@@ -11,7 +11,7 @@ module LabChecks
     raise "Duplicate #{label}: #{duplicates.keys.join(', ')}" unless duplicates.empty?
   end
 
-  def bibliography(site)
+  def index_papers(site)
     source = File.read(site.in_source_dir("_bibliography/papers.bib")).sub(/\A---\s*---\s*/, "")
     # Check keys before parsing because BibTeX parsers can rename duplicate keys.
     keys = source.scan(/^\s*@(?!string\b|preamble\b|comment\b)\w+\s*[{(]\s*([^,\s]+)\s*,/i).flatten
@@ -27,6 +27,14 @@ module LabChecks
       end
     end
     check_unique("DOI", entries.filter_map { |entry| entry[:doi]&.to_s&.sub(%r{\Ahttps?://(dx\.)?doi\.org/}i, "") })
+
+    # Reuse BibTeX code links so repository cards need no separate DOI list.
+    site.data["papers_by_code"] = entries.each_with_object({}) do |entry, index|
+      code = entry[:code].to_s.strip.delete_suffix("/").downcase
+      doi = entry[:doi].to_s.strip
+      next if code.empty? || doi.empty?
+      (index[code] ||= []) << { "doi" => doi, "title" => entry[:title].to_s }
+    end
   end
 
   def pages(site)
@@ -65,6 +73,12 @@ module LabChecks
         next if fragment.empty? || docs[target].css("[id]").any? { |el| el["id"] == fragment }
         raise "Missing anchor in #{path}: #{href}"
       end
+      doc.css(".repo-card").each do |card|
+        code = card.at_css(".repo-links a")["href"].downcase
+        expected = Array(site.data["papers_by_code"][code]).map { |paper| "https://doi.org/#{paper['doi']}" }
+        actual = card.css(".repo-links a").drop(1).map { |link| link["href"] }
+        raise "Incorrect paper links for #{code} in #{path}" unless actual == expected
+      end
       doc.css(".publication-card .links").each do |links|
         check_unique("paper link in #{path}", links.css("a[href]").map { |a| a["href"] })
       end
@@ -73,7 +87,10 @@ module LabChecks
   end
 end
 
+Jekyll::Hooks.register :site, :post_read do |site|
+  LabChecks.index_papers(site)
+end
+
 Jekyll::Hooks.register :site, :post_write do |site|
-  LabChecks.bibliography(site)
   LabChecks.pages(site)
 end
