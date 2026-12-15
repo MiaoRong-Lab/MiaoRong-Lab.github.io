@@ -329,7 +329,7 @@
 .lab-directory,
 .repo-gallery {
   display: grid;
-  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  grid-template-columns: max(15.5rem, 29%) minmax(0, 1fr);
   column-gap: 6%;
 }
 .post .lab-directory {
@@ -409,8 +409,23 @@
     max-width: 100%;
     height: auto;
   }
-  .person-links {
-    margin-top: 0.4rem;
+  .leader-contact {
+    margin-top: 0.45rem;
+    min-width: 0;
+  }
+  .leader-email {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .person-links a:first-child {
+    color: var(--global-theme-color);
+  }
+  .person-links a:last-child {
+    color: var(--global-highlight-color);
   }
 }
 .repo-gallery {
@@ -457,8 +472,8 @@
       display: inline-block;
       margin-inline-start: 0.35rem;
     }
-    .person-links {
-      margin: 0;
+    .leader-email {
+      font-size: 0.84rem;
     }
   }
 }
@@ -478,9 +493,6 @@
   }
   .gallery-card .person-links {
     grid-column: 1;
-  }
-  .directory-leader .gallery-card .person-links {
-    grid-column: 2;
   }
   .person-links {
     gap: 0 0.9rem;
