@@ -1,17 +1,35 @@
-let searchTheme = determineComputedTheme();
 const ninjaKeys = document.querySelector("ninja-keys");
+const searchButton = document.querySelector("#search-toggle");
+let loadingSearch = false;
 
-if (searchTheme === "dark") {
-  ninjaKeys.classList.add("dark");
-} else {
-  ninjaKeys.classList.remove("dark");
+// Once upgraded, ninja-keys handles its own shortcuts, including closing the palette.
+function firstSearchShortcut(event) {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey && !event.shiftKey) {
+    event.preventDefault();
+    openSearchModal();
+  }
 }
 
-const openSearchModal = () => {
-  // collapse navbarNav if expanded on mobile
-  const $navbarNav = $("#navbarNav");
-  if ($navbarNav.hasClass("show")) {
-    $navbarNav.collapse("hide");
+async function openSearchModal() {
+  if (loadingSearch) return;
+  loadingSearch = true;
+  searchButton.setAttribute("aria-busy", "true");
+  try {
+    const nav = $("#navbarNav");
+    if (nav.hasClass("show")) nav.collapse("hide");
+
+    await import(ninjaKeys.dataset.module);
+    document.removeEventListener("keydown", firstSearchShortcut);
+    ninjaKeys.classList.toggle("dark", determineComputedTheme() === "dark");
+    await ninjaKeys.updateComplete;
+    ninjaKeys.open();
+  } catch (error) {
+    console.error("Could not open site search", error);
+    window.alert("搜索加载失败，请刷新页面后重试。");
+  } finally {
+    loadingSearch = false;
+    searchButton.removeAttribute("aria-busy");
   }
-  ninjaKeys.open();
-};
+}
+
+document.addEventListener("keydown", firstSearchShortcut);
