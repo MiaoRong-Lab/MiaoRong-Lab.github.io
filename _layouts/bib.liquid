@@ -1,6 +1,12 @@
 ---
 ---
-<div class="row publication-card">
+<div
+  class="row publication-card"
+  itemscope
+  itemtype="https://schema.org/ScholarlyArticle"
+  data-year="{{ entry.year }}"
+  data-venue="{{ entry.abbr | default: entry.journal | default: entry.booktitle | escape }}"
+>
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
@@ -41,7 +47,12 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title" itemprop="name">{{ entry.title }}</div>
+    <meta itemprop="datePublished" content="{{ entry.year }}">
+    {% for person in entry.author_array %}
+      {% capture person_name %}{{ person.first }} {{ person.last }}{% endcapture %}
+      <meta itemprop="author" content="{{ person_name | strip | regex_replace: '[*∗†‡§¶‖&^]', '' | escape }}">
+    {% endfor %}
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -199,7 +210,7 @@
         </button>
       {% endif %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0">DOI</a>
+        <a itemprop="sameAs" href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0">arXiv</a>
@@ -212,7 +223,15 @@
           BibTeX
         </button>
       {% endif %}
-      {% if entry.html %}
+      {% assign doi_url = entry.doi | prepend: 'https://doi.org/' | downcase %}
+      {% assign html_url = entry.html
+        | default: ''
+        | strip
+        | downcase
+        | replace_first: 'http://', 'https://'
+        | replace_first: '://dx.doi.org/', '://doi.org/'
+      %}
+      {% if entry.html and html_url != doi_url %}
         {% if entry.html contains '://' %}
           <a href="{{ entry.html }}" class="btn btn-sm z-depth-0">HTML</a>
         {% else %}

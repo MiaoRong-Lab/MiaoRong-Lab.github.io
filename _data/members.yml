@@ -1,0 +1,44 @@
+leader:
+  zh: 荣淼
+  en: Miao Rong
+  role: Lecturer · Master Supervisor
+  topic: Intelligent optimization and control methods.
+students:
+  - zh: 慈雨
+    en: Ci Yu
+    initials: CY
+    role: M.S. Student · 2021–2024
+    topic: Multi-objective particle swarm optimization.
+    papers: true
+  - zh: 胡娜
+    en: Na Hu
+    initials: NH
+    role: M.S. Student · 2022–2025
+    topic: Dynamic constrained multi-objective optimization.
+    papers: true
+    repo: PWDCMO
+  - zh: 张弛
+    en: Chi Zhang
+    initials: CZ
+    role: M.S. Student · 2023–2026
+    topic: Dynamic optimization for integrated energy systems.
+    papers: true
+    repo: FVE
+  - zh: 王蕴杰
+    en: Yunjie Wang
+    initials: YJW
+    role: M.S. Student · 2024–2027
+    topic: Dynamic constrained many-objective optimization.
+    papers: true
+    repo: QPMaOEA
+  - zh: 熊泰
+    en: Tai Xiong
+    initials: TX
+    role: M.S. Student · 2025–2028
+    topic: Federated learning for dynamic data streams.
+    papers: true
+    repo: AdaptiveStreamFL
+  - zh: 高健
+    en: Jian Gao
+    initials: JG
+    role: M.S. Student · 2026–2029

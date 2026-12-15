@@ -1,4 +1,5 @@
 ---
+seo_title: "荣淼课题组 | Miao Rong Lab | 上海大学"
 layout: about
 title: 首页
 permalink: /

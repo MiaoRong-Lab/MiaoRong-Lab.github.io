@@ -1,5 +1,21 @@
-github_users: []
-
-repo_description_lines_max: 2
-
-github_repos: []
+- name: BCDCA
+  details: TEVC 2026 · MATLAB
+  description: PlatEMO-compatible MATLAB implementation of the Bounded Complementary Dual-Channel Algorithm for constrained multiobjective optimization.
+- name: MLDCMOA_set1
+  details: SCIS 2026 · MATLAB
+  description: MATLAB implementation for a multiregional Lagrangian-dual-based algorithm for dynamic constrained multiobjective optimization.
+- name: FVE
+  details: TII 2026 · Python
+  description: Code and data for dynamic multiobjective optimization in integrated coal mine energy systems with streaming constraints.
+- name: PWDCMO
+  details: TEVC 2025 · MATLAB
+  description: MATLAB implementation for prediction and weak coevolution-based dynamic constrained multiobjective optimization.
+- name: QPMaOEA
+  details: ESWA 2026 · MATLAB
+  description: Q-learning driven prediction approach for dynamic constrained many-objective engineering system optimization.
+- name: AdaptiveStreamFL
+  details: ESWA 2026 · Python
+  description: Reference implementation for Bayesian-enhanced multi-scale federated learning on dynamic data streams.
+- name: TgNN_2D_singlephase
+  details: CAIS 2022 · Python
+  description: Research code for Lagrangian dual-based theory-guided neural networks for 2-D single-phase flow.
