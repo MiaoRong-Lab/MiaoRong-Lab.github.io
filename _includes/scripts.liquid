@@ -366,7 +366,7 @@
     data-module="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"
     hideBreadcrumbs
     noAutoLoadMdIcons
-    placeholder="输入关键词搜索"
+    placeholder="{{ ui.prompt }}"
   ></ninja-keys>
   <script defer src="{{ '/assets/js/search-setup.js' | relative_url | bust_file_cache }}"></script>
   <script defer src="{{ '/assets/js/search-data.js' | relative_url }}"></script>

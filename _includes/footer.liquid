@@ -9,7 +9,12 @@
 {% endcapture %}
 
 {% capture footer_contents %}
-  &copy; {{ site.time | date: '%Y' }} {{ footer_owner | strip }}. {{ site.footer_text }}
+  &copy; {{ site.time | date: '%Y' }} {{ footer_owner | strip }}. {% if locale == 'en' %}
+    Built with <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+    Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.
+  {% else %}
+    {{ site.footer_text }}
+  {% endif %}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
   {% endif %}
@@ -32,8 +37,8 @@
 
     <div class="container footer-inner">
       <div>
-        <a class="footer-brand" href="{{ '/' | relative_url }}" lang="en" translate="no">{{ footer_owner | strip }}</a>
-        <p>上海大学机电工程与自动化学院</p>
+        <a class="footer-brand" href="{{ home | relative_url }}" lang="en" translate="no">{{ footer_owner | strip }}</a>
+        <p>{{ ui.affiliation }}</p>
       </div>
       <div class="footer-meta">
         <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>

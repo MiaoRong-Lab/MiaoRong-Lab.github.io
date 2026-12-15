@@ -1,3 +1,17 @@
+// Preserve the current section or publication filters when switching languages.
+function syncLanguageLink() {
+  const link = document.querySelector(".language-link");
+  if (!link) return;
+  const target = new URL(link.href);
+  target.search = location.search;
+  target.hash = location.hash;
+  link.href = target;
+}
+syncLanguageLink();
+window.addEventListener("publicationfilters", syncLanguageLink);
+window.addEventListener("hashchange", syncLanguageLink);
+window.addEventListener("popstate", syncLanguageLink);
+
 $(document).ready(function () {
   $("[data-publication-panel]").on("click", function () {
     const entry = this.closest(".publication-card");

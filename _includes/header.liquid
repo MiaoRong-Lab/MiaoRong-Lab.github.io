@@ -3,10 +3,10 @@
   <nav
     id="navbar"
     class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}"
-    aria-label="主导航"
+    aria-label="{{ ui.nav }}"
   >
     <div class="container">
-      <a class="navbar-brand" href="{{ '/' | relative_url }}" aria-label="Miao Rong Lab 首页">
+      <a class="navbar-brand" href="{{ home | relative_url }}" aria-label="Miao Rong Lab {{ ui.home }}">
         <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
           <rect width="28" height="28" rx="4" fill="currentColor"/>
           <path d="M7 7v14h14M8 8c1.5 8 6 11 13 11" fill="none" stroke="var(--global-bg-color)" stroke-width="1.3"/>
@@ -34,8 +34,13 @@
         <div class="navbar-brand social">{% social_links %}</div>
       {% endif %}
       <div class="nav-tools">
+        {% if page.lang == 'en' %}
+          <a class="language-link" href="{{ zh_path | relative_url }}" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+        {% elsif page.lang == 'zh-CN' %}
+          <a class="language-link" href="{{ en_path | relative_url }}" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+        {% endif %}
         {% if site.search_enabled %}
-          <button id="search-toggle" type="button" aria-label="搜索" title="搜索" onclick="openSearchModal()">
+          <button id="search-toggle" type="button" aria-label="{{ ui.search }}" title="{{ ui.search }}" onclick="openSearchModal()">
             <svg
               aria-hidden="true"
               width="18"
@@ -51,7 +56,7 @@
           </button>
         {% endif %}
         {% if site.enable_darkmode %}
-          <button id="light-toggle" type="button" aria-label="切换主题" title="切换主题">
+          <button id="light-toggle" type="button" aria-label="{{ ui.theme }}" title="{{ ui.theme }}">
             <svg
               id="light-toggle-system"
               aria-hidden="true"
@@ -100,7 +105,7 @@
           data-target="#navbarNav"
           aria-controls="navbarNav"
           aria-expanded="false"
-          aria-label="导航菜单"
+          aria-label="{{ ui.menu }}"
         >
           <span class="icon-bar top-bar"></span>
           <span class="icon-bar middle-bar"></span>
@@ -110,91 +115,31 @@
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
-          {% endfor %}
-
-          <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
+          <li class="nav-item {% if page.url == home %}active{% endif %}">
             <a
               class="nav-link"
-              href="{{ '/' | relative_url }}"
-              {% if page.permalink == '/' %}
+              href="{{ home | relative_url }}"
+              {% if page.url == home %}
                 aria-current="page"
               {% endif %}
             >
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
-              {% endif %}
+              {{- ui.home -}}
             </a>
           </li>
-
-          <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
-            {% if p.nav and p.autogen == null %}
-              {% if p.dropdown %}
-                {% assign has_active_child = false %}
-                {% for child in p.children %}
-                  {% if page.title == child.title %}
-                    {% assign has_active_child = true %}
+            {% if p.nav and p.lang == locale %}
+              <li class="nav-item {% if page.url == p.url %}active{% endif %}">
+                <a
+                  class="nav-link"
+                  href="{{ p.url | relative_url }}"
+                  {% if page.url == p.url %}
+                    aria-current="page"
                   {% endif %}
-                {% endfor %}
-                <li class="nav-item dropdown {% if page.title == p.title or has_active_child %}active{% endif %}">
-                  <a
-                    class="nav-link dropdown-toggle"
-                    href="#"
-                    id="navbarDropdown"
-                    role="button"
-                    data-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    {{- p.title }}
-                    {% if page.title == p.title or has_active_child %}
-                      <span class="sr-only">(current)</span>
-                    {% endif %}
-                  </a>
-                  <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                    {% for child in p.children %}
-                      {% if child.title == 'divider' %}
-                        <div class="dropdown-divider"></div>
-                      {% else %}
-                        <a
-                          class="dropdown-item {% if page.title == child.title %}active{% endif %}"
-                          href="{% if child.permalink contains '://' %}{{ child.permalink }}{% else %}{{ child.permalink | relative_url }}{% endif %}"
-                        >
-                          {{- child.title -}}
-                        </a>
-                      {% endif %}
-                    {% endfor %}
-                  </div>
-                </li>
-              {% else %}
-                {% assign parent_link = p.permalink | remove: 'index.html' %}
-                <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
-                  {%- if p.permalink contains '://' -%}
-                    {%- assign url = p.permalink -%}
-                  {%- elsif p.permalink contains '/blog/' -%}
-                    {%- assign url = '/blog/' -%}
-                  {%- else -%}
-                    {%- assign url = p.url -%}
-                  {%- endif %}
-                  <a
-                    class="nav-link"
-                    href="{{ url | relative_url }}"
-                    {% if page.url == p.url %}
-                      aria-current="page"
-                    {% endif %}
-                  >
-                    {{- p.title }}
-                    {% if page.url contains p.url %}
-                      <span class="sr-only">(current)</span>
-                    {% endif %}
-                  </a>
-                </li>
-              {% endif %}
+                >
+                  {{- p.title -}}
+                </a>
+              </li>
             {% endif %}
           {% endfor %}
         </ul>

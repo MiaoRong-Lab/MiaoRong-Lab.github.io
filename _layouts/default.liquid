@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+{% assign locale = page.lang | default: site.lang %}
+{% assign ui = site.data.ui[locale] %}
+{% assign home = '/' %}
+{% assign zh_path = page.url %}
+{% if locale == 'en' %}
+  {% assign home = '/en/' %}
+  {% assign zh_path = page.url | remove_first: '/en' %}
+{% endif %}
+{% assign en_path = zh_path | prepend: '/en' %}
+<html lang="{{ locale }}">
   <!-- Head -->
   <head>
     {% if page.redirect %}
@@ -17,7 +26,7 @@
 
   <!-- Body -->
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <a class="skip-link" href="#main-content">跳至正文</a>
+    <a class="skip-link" href="#main-content">{{ ui.skip }}</a>
     <!-- Header -->
     {% include header.liquid %}
 

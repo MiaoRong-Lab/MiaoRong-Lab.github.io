@@ -35,6 +35,21 @@ module LabChecks
       next if path.start_with?("assets/")
       docs[path] = Nokogiri::HTML.parse(File.read(site.in_dest_dir(path)), nil, "UTF-8")
     end
+    ["", "people/", "publications/", "repositories/"].each do |section|
+      chinese = docs.fetch("#{section}index.html")
+      english = docs.fetch("en/#{section}index.html")
+      [[chinese, "zh-CN", "/en/"], [english, "en", "/"]].each do |page, lang, other|
+        raise "Wrong page language on #{section}" unless page.at_css("html")["lang"] == lang
+        unless page.at_css("a.language-link")&.[]("href") == "#{other}#{section}"
+          raise "Wrong language switch on #{section}"
+        end
+        raise "Missing navigation on #{section}" unless page.css("#navbarNav a.nav-link").length == 4
+        raise "Missing alternate URLs on #{section}" unless page.css("link[hreflang]").length == 3
+      end
+      %w[.publication-card .gallery-card .repo-card].each do |selector|
+        raise "Translation mismatch in #{section}" if chinese.css(selector).length != english.css(selector).length
+      end
+    end
     docs.each do |path, doc|
       doc.css("a[href], img[src], script[src], link[rel='stylesheet']").each do |node|
         href = node["href"] || node["src"]
@@ -45,7 +60,7 @@ module LabChecks
         raise "Broken link in #{path}: #{href}" unless File.file?(site.in_dest_dir(target))
         next unless uri.fragment && docs[target]
         # The publications page also accepts author names as fragment filters.
-        next if target == "publications/index.html"
+        next if %w[publications/index.html en/publications/index.html].include?(target)
         fragment = URI::DEFAULT_PARSER.unescape(uri.fragment)
         next if fragment.empty? || docs[target].css("[id]").any? { |el| el["id"] == fragment }
         raise "Missing anchor in #{path}: #{href}"

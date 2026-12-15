@@ -1,20 +1,31 @@
 ---
 layout: default
 ---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign prefix = '' %}
+{% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
 <div class="about-page">
   <section class="about-hero" aria-labelledby="lab-name">
     <div class="about-hero-copy">
-      <p class="about-affiliation">{{ page.affiliation }}</p>
+      <p class="about-affiliation">{{ ui.affiliation }}</p>
       <h1 id="lab-name" lang="en" translate="no">{{ site.title }}</h1>
-      <p class="about-name">{{ page.lab_name }}</p>
+      {% unless page.lang == 'en' %}
+        <p class="about-name">{{ page.lab_name }}</p>
+      {% endunless %}
       <div class="about-hero-bio">{{ page.hero_intro | markdownify }}</div>
       <div class="about-actions">
-        <a class="lab-button" href="{{ '/publications/' | relative_url }}">浏览论文 <span aria-hidden="true">↗</span></a>
-        <a class="lab-link" href="#join">招生与合作 <span aria-hidden="true">↓</span></a>
+        <a class="lab-button" href="{{ '/publications/' | prepend: prefix | relative_url }}">
+          {{- ui.browse }}
+          <span aria-hidden="true">↗</span></a
+        >
+        <a class="lab-link" href="#join">
+          {{- ui.join }}
+          <span aria-hidden="true">↓</span></a
+        >
       </div>
     </div>
     {% if page.profile %}
-      <aside class="about-hero-profile" aria-label="课题组负责人">
+      <aside class="about-hero-profile" aria-label="{{ ui.leader }}">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: '/assets/img/' %}
           <img
@@ -34,13 +45,33 @@ layout: default
     {% endif %}
   </section>
 
+  <section class="lab-section research-section" aria-labelledby="research-heading">
+    <div class="section-heading">
+      <h2 id="research-heading">{{ ui.research }}</h2>
+    </div>
+    <ul class="research-grid">
+      {% for topic in site.data.research %}
+        <li>
+          {% if page.lang == 'en' %}
+            <h3>{{ topic.en }}</h3>
+          {% else %}
+            <h3>{{ topic.zh }}</h3>
+            <p lang="en">{{ topic.en }}</p>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
   {{ content }}
 
   {% if page.selected_papers %}
     <section class="lab-section about-research-output" aria-labelledby="selected-heading">
       <div class="section-heading">
-        <h2 id="selected-heading">代表性论文</h2>
-        <a class="lab-link" href="{{ '/publications/' | relative_url }}">全部论文 <span aria-hidden="true">↗</span></a>
+        <h2 id="selected-heading">{{ ui.selected }}</h2>
+        <a class="lab-link" href="{{ '/publications/' | prepend: prefix | relative_url }}">
+          {{- ui.all }}
+          <span aria-hidden="true">↗</span></a
+        >
       </div>
       {% include selected_papers.liquid %}
     </section>
@@ -58,28 +89,35 @@ layout: default
 
   <div class="about-academic">
     <section class="lab-section" aria-labelledby="projects-heading">
-      <div class="section-heading"><h2 id="projects-heading">科研项目</h2></div>
+      <div class="section-heading">
+        <h2 id="projects-heading">{{ ui.projects }}</h2>
+      </div>
       {{ page.projects | markdownify }}
     </section>
     <section class="lab-section" aria-labelledby="teaching-heading">
-      <div class="section-heading"><h2 id="teaching-heading">教学与服务</h2></div>
+      <div class="section-heading">
+        <h2 id="teaching-heading">{{ ui.teaching }}</h2>
+      </div>
       {{ page.teaching | markdownify }}
     </section>
   </div>
 
   <section class="about-contact" aria-labelledby="join">
     <div>
-      <h2 id="join" tabindex="-1">招生与合作</h2>
+      <h2 id="join" tabindex="-1">{{ ui.join }}</h2>
       <p>{{ page.join }}</p>
     </div>
-    <a class="lab-button" href="mailto:{{ site.data.socials.email }}">邮件联系 <span aria-hidden="true">↗</span></a>
+    <a class="lab-button" href="mailto:{{ site.data.socials.email }}">
+      {{- ui.contact }}
+      <span aria-hidden="true">↗</span></a
+    >
   </section>
 
-  <nav class="about-resources" aria-label="相关链接">
-    <a href="https://auto.shu.edu.cn/info/1342/73251.htm">上海大学教师主页</a>
-    <a href="https://dblp.org/pid/163/2637.html">DBLP 论文索引</a>
-    <a href="{{ '/people/' | relative_url }}">课题组成员</a>
-    <a href="{{ '/repositories/' | relative_url }}">开源代码</a>
+  <nav class="about-resources" aria-label="{{ ui.resources }}">
+    <a href="https://auto.shu.edu.cn/info/1342/73251.htm">{{ ui.faculty }}</a>
+    <a href="https://dblp.org/pid/163/2637.html">{{ ui.dblp }}</a>
+    <a href="{{ '/people/' | prepend: prefix | relative_url }}">{{ ui.members }}</a>
+    <a href="{{ '/repositories/' | prepend: prefix | relative_url }}">{{ ui.code }}</a>
   </nav>
 
   {% if page.latest_posts and page.latest_posts.enabled %}
