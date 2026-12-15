@@ -28,6 +28,8 @@ module LabChecks
     end
     check_unique("DOI", entries.filter_map { |entry| entry[:doi]&.to_s&.sub(%r{\Ahttps?://(dx\.)?doi\.org/}i, "") })
 
+    site.data["paper_count"] = entries.size
+
     # Reuse BibTeX code links so repository cards need no separate DOI list.
     site.data["papers_by_code"] = entries.each_with_object({}) do |entry, index|
       code = entry[:code].to_s.strip.delete_suffix("/").downcase

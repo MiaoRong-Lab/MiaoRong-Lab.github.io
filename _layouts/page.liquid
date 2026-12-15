@@ -9,13 +9,47 @@ layout: default
 {% endif %}
 
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
-    {% endif %}
-  </header>
-
+  {% assign section = page.permalink | remove_first: '/en/' | remove: '/' %}
+  {% case section %}
+    {% when 'publications' %}
+      {% assign heading = 'Publications' %}
+      {% assign total = site.data.paper_count %}
+      {% assign unit = '篇论文' %}
+      {% assign unit_en = 'publications' %}
+    {% when 'people' %}
+      {% assign heading = 'People' %}
+      {% assign total = site.data.members.students.size | plus: 1 %}
+      {% assign unit = '位成员' %}
+      {% assign unit_en = 'members' %}
+    {% when 'repositories' %}
+      {% assign heading = 'Research Code' %}
+      {% assign total = site.data.repositories.size %}
+      {% assign unit = '个开源项目' %}
+      {% assign unit_en = 'repositories' %}
+  {% endcase %}
+  {% if heading %}
+    <header class="post-header index-heading">
+      <h1 class="post-title">
+        {% if page.lang == 'en' -%}
+          {{- heading -}}
+        {%- else -%}
+          {{- page.title }}
+          <span lang="en">{{ heading }}</span>
+        {%- endif %}
+      </h1>
+      <span class="index-total">
+        {{- total }}
+        {% if page.lang == 'en' %}{{ unit_en }}{% else %}{{ unit }}{% endif -%}
+      </span>
+    </header>
+  {% else %}
+    <header class="post-header">
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="post-description">{{ page.description }}</p>
+      {% endif %}
+    </header>
+  {% endif %}
   <article>
     {{ content }}
   </article>

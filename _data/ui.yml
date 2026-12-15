@@ -30,8 +30,8 @@ zh-CN:
   year: 发表年份
   years: 全部年份
   venue: 期刊或会议
-  venues: 全部期刊与会议
-  clear: 清空筛选
+  venues: 期刊与会议
+  clear: 重置
   research: 研究方向
 en:
   home: Home
@@ -66,5 +66,5 @@ en:
   years: All years
   venue: Journal or conference
   venues: All venues
-  clear: Clear filters
+  clear: Reset
   research: Research areas

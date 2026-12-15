@@ -1,68 +1,86 @@
 {% assign ui = site.data.ui[page.lang] %}
 {% assign prefix = '' %}
 {% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
-<h2>{{ ui.leader }}</h2>
+<div class="lab-directory" markdown="0">
+  <section class="directory-leader">
+    <h2>
+      {{ ui.leader -}}
+      {%- unless page.lang == 'en' -%}
+        <small lang="en">{{ site.data.ui.en.leader }}</small>
+      {%- endunless %}
+    </h2>
 
-{% assign leader = site.data.members.leader %}
+    {% assign leader = site.data.members.leader %}
 
-<div class="people-gallery people-gallery-featured" markdown="0">
-  <article class="gallery-card">
-    <img class="gallery-photo" src="{{ '/assets/img/rong.jpg' | relative_url }}" width="128" height="154" alt="{{ leader.en | escape }}">
-    <h3>
-      {% if page.lang == 'en' -%}
-        {{- leader.en | escape }}
-        <span lang="zh-CN">({{ leader.zh | escape }})</span>
-      {%- else -%}
-        {{- leader.zh | escape }} / {{ leader.en | escape -}}
-      {%- endif %}
-    </h3>
-    <div class="gallery-meta">
-      {% if page.lang == 'en' %}{{ leader.role | escape }}{% else %}{{ leader.role_zh | default: leader.role | escape }}{% endif %}
-    </div>
-    <p>
-      {% if page.lang == 'en' %}{{ leader.topic | escape }}{% else %}{{ leader.topic_zh | default: leader.topic | escape }}{% endif %}
-    </p>
-    <div class="person-links">
-      <a href="mailto:{{ site.data.socials.email }}">{{ ui.email }}</a>
-      <a href="https://dblp.org/pid/163/2637.html">DBLP</a>
-      <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}">{{ ui.papers }}</a>
-    </div>
-  </article>
-</div>
-
-<h2>{{ ui.members }}</h2>
-
-<div class="people-gallery" markdown="0">
-  {% for member in site.data.members.students %}
-    <article class="gallery-card">
-      <div class="gallery-avatar">{{ member.initials | escape }}</div>
-      <h3>
-        {% if page.lang == 'en' -%}
-          {{- member.en | escape }}
-          <span lang="zh-CN">({{ member.zh | escape }})</span>
-        {%- else -%}
-          {{- member.zh | escape }} / {{ member.en | escape -}}
-        {%- endif %}
-      </h3>
-      <div class="gallery-meta">
-        {{ ui.student -}}
-        {%- if member.years %} · {{ member.years | escape }}{% endif %}
-      </div>
-      {% if member.topic %}
-        <p>
-          {% if page.lang == 'en' %}{{ member.topic | escape }}{% else %}{{ member.topic_zh | default: member.topic | escape }}{% endif %}
-        </p>
-      {% endif %}
-      {% if member.papers or member.repo %}
-        <div class="person-links">
-          {% if member.papers -%}
-            <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}">{{ ui.papers }}</a>
+    <div class="people-gallery people-gallery-featured" markdown="0">
+      <article class="gallery-card">
+        <img class="gallery-photo" src="{{ '/assets/img/rong.jpg' | relative_url }}" width="218" height="231" alt="{{ leader.en | escape }}">
+        <h3>
+          {% if page.lang == 'en' -%}
+            {{- leader.en | escape }}
+            <span lang="zh-CN">{{ leader.zh | escape }}</span>
+          {%- else -%}
+            {{- leader.zh | escape }}
+            <span lang="en">{{ leader.en | escape }}</span>
           {%- endif %}
-          {% if member.repo -%}
-            <a href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}">{{ ui.member_code }}</a>
-          {%- endif %}
+        </h3>
+        <div class="gallery-meta">
+          {% if page.lang == 'en' %}{{ leader.role | escape }}{% else %}{{ leader.role_zh | default: leader.role | escape }}{% endif %}
         </div>
-      {% endif %}
-    </article>
-  {% endfor %}
+        <p>
+          {% if page.lang == 'en' %}{{ leader.topic | escape }}{% else %}{{ leader.topic_zh | default: leader.topic | escape }}{% endif %}
+        </p>
+        <div class="person-links">
+          <a href="mailto:{{ site.data.socials.email }}">{{ ui.email }}</a>
+          <a href="https://dblp.org/pid/163/2637.html">DBLP</a>
+          <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}">{{ ui.papers }}</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>
+      {{ ui.members -}}
+      {%- unless page.lang == 'en' -%}
+        <small lang="en">Members</small>
+      {%- endunless %}
+    </h2>
+
+    <div class="people-gallery" markdown="0">
+      {% for member in site.data.members.students %}
+        <article class="gallery-card">
+          <h3>
+            {% if page.lang == 'en' -%}
+              {{- member.en | escape }}
+              <span lang="zh-CN">{{ member.zh | escape }}</span>
+            {%- else -%}
+              {{- member.zh | escape }}
+              <span lang="en">{{ member.en | escape }}</span>
+            {%- endif %}
+          </h3>
+          <div class="member-info">
+            <div class="gallery-meta">
+              {{ ui.student -}}
+              {%- if member.years %} · {{ member.years | escape }}{% endif %}
+            </div>
+            {% if member.topic %}
+              <p>
+                {% if page.lang == 'en' %}{{ member.topic | escape }}{% else %}{{ member.topic_zh | default: member.topic | escape }}{% endif %}
+              </p>
+            {% endif %}
+          </div>
+          {% if member.papers or member.repo %}
+            <div class="person-links">
+              {% if member.papers -%}
+                <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}">{{ ui.papers }}</a>
+              {%- endif %}
+              {% if member.repo -%}
+                <a href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}">{{ ui.member_code }}</a>
+              {%- endif %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
 </div>

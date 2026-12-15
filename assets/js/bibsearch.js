@@ -38,13 +38,14 @@ function filter() {
   }
   reset.disabled = !query && !year.value && !venue.value;
   const english = document.documentElement.lang === "en";
-  document.getElementById("paper-count").textContent = english
-    ? count
-      ? `Showing ${count} of ${papers.length} publications`
-      : "No matching publications. Try different filters."
-    : count
-      ? `显示 ${count} / ${papers.length} 篇论文`
-      : "未找到匹配的论文，请调整筛选条件。";
+  const status = document.getElementById("paper-count");
+  if (reset.disabled) {
+    status.textContent = "";
+  } else if (count === 0) {
+    status.textContent = english ? "No matching publications. Try different filters." : "未找到匹配的论文，请调整筛选条件。";
+  } else {
+    status.textContent = english ? `Showing ${count} of ${papers.length} publications` : `显示 ${count} / ${papers.length} 篇论文`;
+  }
   highlightSearchTerm({ search: query, selector: ".bibliography > li:not([hidden])" });
 }
 
