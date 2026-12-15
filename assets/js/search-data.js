@@ -2,35 +2,13 @@
 const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
-ninja.data = [{
-    id: "nav-首页",
-    title: "首页",
+ninja.data = [
+  ...Array.from(document.querySelectorAll("#navbarNav a.nav-link"), (link) => ({
+    id: "nav-" + link.pathname.replaceAll("/", "-"),
+    title: link.textContent.trim(),
     section: "Navigation",
-    handler: () => {
-      window.location.href = "/";
-    },
-  },{id: "nav-论文",
-          title: "论文",
-          description: "按年份倒序展示，支持中英文作者姓名、论文标题、年份和期刊或会议筛选。",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/publications/";
-          },
-        },{id: "nav-成员",
-          title: "成员",
-          description: "荣淼课题组成员。",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/people/";
-          },
-        },{id: "nav-代码",
-          title: "代码",
-          description: "代码、数据和复现实验材料。",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/repositories/";
-          },
-        },{
+    handler: () => { window.location.href = link.href; },
+  })),{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
