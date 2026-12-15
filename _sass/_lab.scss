@@ -7,7 +7,7 @@
 
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(13.625rem, 24vw, 18.25rem);
+  grid-template-columns: minmax(0, 1fr) 218px;
   align-items: center;
   column-gap: clamp(2rem, 6vw, 6rem);
   padding-top: 0.35rem;
@@ -78,10 +78,7 @@
 
   img {
     display: block;
-    width: 100%;
-    aspect-ratio: 1.16;
-    object-fit: cover;
-    object-position: center 32%;
+    max-width: 100%;
     height: auto;
     border-radius: 0;
   }
@@ -473,9 +470,6 @@
     max-width: 32rem;
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1.15rem;
-    img {
-      aspect-ratio: 0.9;
-    }
     p,
     .lab-link {
       font-size: 0.8rem;
