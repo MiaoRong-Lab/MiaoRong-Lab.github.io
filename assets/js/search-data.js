@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-论文",
           title: "论文",
-          description: "论文列表按年份倒序展示，可使用关键词筛选。",
+          description: "按年份倒序展示，支持中英文作者姓名、论文标题、年份和期刊或会议筛选。",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
