@@ -16,12 +16,16 @@
         {{- leader.zh | escape }} / {{ leader.en | escape -}}
       {%- endif %}
     </h3>
-    <div class="gallery-meta">{{ leader.role | escape }}</div>
-    <p>{{ leader.topic | escape }}</p>
+    <div class="gallery-meta">
+      {% if page.lang == 'en' %}{{ leader.role | escape }}{% else %}{{ leader.role_zh | default: leader.role | escape }}{% endif %}
+    </div>
+    <p>
+      {% if page.lang == 'en' %}{{ leader.topic | escape }}{% else %}{{ leader.topic_zh | default: leader.topic | escape }}{% endif %}
+    </p>
     <div class="person-links">
-      <a href="mailto:{{ site.data.socials.email }}">Email</a>
+      <a href="mailto:{{ site.data.socials.email }}">{{ ui.email }}</a>
       <a href="https://dblp.org/pid/163/2637.html">DBLP</a>
-      <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}">Papers</a>
+      <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}">{{ ui.papers }}</a>
     </div>
   </article>
 </div>
@@ -40,17 +44,22 @@
           {{- member.zh | escape }} / {{ member.en | escape -}}
         {%- endif %}
       </h3>
-      <div class="gallery-meta">{{ member.role | escape }}</div>
+      <div class="gallery-meta">
+        {{ ui.student -}}
+        {%- if member.years %} · {{ member.years | escape }}{% endif %}
+      </div>
       {% if member.topic %}
-        <p>{{ member.topic | escape }}</p>
+        <p>
+          {% if page.lang == 'en' %}{{ member.topic | escape }}{% else %}{{ member.topic_zh | default: member.topic | escape }}{% endif %}
+        </p>
       {% endif %}
       {% if member.papers or member.repo %}
         <div class="person-links">
           {% if member.papers -%}
-            <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}">Papers</a>
+            <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}">{{ ui.papers }}</a>
           {%- endif %}
           {% if member.repo -%}
-            <a href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}">Code</a>
+            <a href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}">{{ ui.member_code }}</a>
           {%- endif %}
         </div>
       {% endif %}

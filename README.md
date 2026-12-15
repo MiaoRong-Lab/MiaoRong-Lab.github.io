@@ -30,8 +30,8 @@ docker compose up -d
 
 - 首页内容：`_pages/about.md`
 - 论文列表：`_bibliography/papers.bib`
-- 成员信息和中英文姓名在 `_data/members.yml` 中维护。填写 `papers: true` 显示论文入口，`repo` 填课题组的仓库名。
-- 代码页使用 `_data/repositories.yml`，每条记录包含 `name`、`details` 和 `description`。
+- 成员信息和中英文姓名在 `_data/members.yml` 中维护。学生起止年份填在 `years`，中英文方向分别填在 `topic_zh` 和 `topic`。填写 `papers: true` 显示论文入口，`repo` 填课题组的仓库名。
+- 代码页使用 `_data/repositories.yml`，每条记录包含 `name`、`details` 和 `description`。在论文 BibTeX 条目中填写 `code`（该仓库的 GitHub 地址）和 `doi`，代码页会自动显示论文链接。
 - 新闻保留原链接，默认不加入站点地图。
 - 图片资源：`assets/img/`
 - 全站配置：`_config.yml`

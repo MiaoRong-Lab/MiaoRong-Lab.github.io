@@ -19,6 +19,11 @@ zh-CN:
   faculty: 上海大学教师主页
   dblp: DBLP 论文索引
   members: 课题组成员
+  student: 硕士研究生
+  papers: 论文
+  paper_link: 查看论文
+  member_code: 代码
+  email: 邮箱
   code: 开源代码
   filter: 筛选论文
   hint: 中英文姓名、标题、关键词…
@@ -49,6 +54,11 @@ en:
   faculty: Faculty profile (Chinese)
   dblp: Publications on DBLP
   members: Lab members
+  student: M.S. Student
+  papers: Papers
+  paper_link: View paper
+  member_code: Code
+  email: Email
   code: Research code
   filter: Filter publications
   hint: Author, title or keyword…
