@@ -148,7 +148,6 @@
   #navbar > .container {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    width: calc(100% - 2 * clamp(1rem, 4vw, 3.5rem));
     min-height: calc(var(--lab-header-height) - 1px);
     margin-inline: auto;
   }

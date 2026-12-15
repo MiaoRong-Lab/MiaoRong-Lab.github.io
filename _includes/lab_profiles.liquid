@@ -1,6 +1,10 @@
 {% assign ui = site.data.ui[page.lang] %}
 {% assign prefix = '' %}
-{% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
+{% assign name_key = 'zh' %}
+{% if page.lang == 'en' %}
+  {% assign prefix = '/en' %}
+  {% assign name_key = 'en' %}
+{% endif %}
 <div class="lab-directory" markdown="0">
   <section class="directory-leader">
     <h2>
@@ -30,10 +34,18 @@
         <p>
           {% if page.lang == 'en' %}{{ leader.topic | escape }}{% else %}{{ leader.topic_zh | default: leader.topic | escape }}{% endif %}
         </p>
-        <div class="person-links">
-          <a href="mailto:{{ site.data.socials.email }}">{{ ui.email }}</a>
-          <a href="https://dblp.org/pid/163/2637.html">DBLP</a>
-          <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}">{{ ui.papers }}</a>
+        <div class="leader-contact">
+          <span class="sr-only">{{ ui.email }}</span>
+          <span class="leader-email" dir="ltr">{{ site.data.socials.email | escape }}</span>
+          <div class="person-links">
+            <a href="https://dblp.org/pid/163/2637.html">DBLP</a>
+            <a
+              href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ leader.zh | url_encode }}"
+              aria-label="{{ ui.papers }} · {{ leader[name_key] | escape }}"
+            >
+              {{- ui.papers -}}
+            </a>
+          </div>
         </div>
       </article>
     </div>
@@ -72,10 +84,20 @@
           {% if member.papers or member.repo %}
             <div class="person-links">
               {% if member.papers -%}
-                <a href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}">{{ ui.papers }}</a>
+                <a
+                  href="{{ '/publications/' | prepend: prefix | relative_url }}#{{ member.zh | url_encode }}"
+                  aria-label="{{ ui.papers }} · {{ member[name_key] | escape }}"
+                >
+                  {{- ui.papers -}}
+                </a>
               {%- endif %}
               {% if member.repo -%}
-                <a href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}">{{ ui.member_code }}</a>
+                <a
+                  href="https://github.com/MiaoRong-Lab/{{ member.repo | escape }}"
+                  aria-label="{{ ui.member_code }} · {{ member[name_key] | escape }}"
+                >
+                  {{- ui.member_code -}}
+                </a>
               {%- endif %}
             </div>
           {% endif %}

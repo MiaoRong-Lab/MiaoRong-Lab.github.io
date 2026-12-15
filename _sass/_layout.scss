@@ -49,6 +49,7 @@ body.sticky-bottom-footer {
   padding-bottom: 0;
 }
 
+#navbar > .container,
 .container {
   width: calc(100% - 2 * clamp(1rem, 4vw, 3.5rem));
   max-width: v.$max-content-width;
