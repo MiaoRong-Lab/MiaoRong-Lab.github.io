@@ -7,8 +7,8 @@ leader:
   topic_zh: 智能优化与控制方法
 students:
   - zh: 慈雨
-    en: Ci Yu
-    initials: CY
+    en: Yu Ci
+    initials: YC
     years: 2021–2024
     topic: Multi-objective particle swarm optimization.
     topic_zh: 多目标粒子群优化
