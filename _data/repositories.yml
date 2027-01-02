@@ -20,8 +20,8 @@
   description_zh: 利用 Q 学习驱动的预测方法，求解动态约束高维多目标工程优化问题。
 - name: AdaptiveStreamFL
   details: ESWA 2026 · Python
-  description: Reference implementation for Bayesian-enhanced multi-scale federated learning on dynamic data streams.
-  description_zh: 面向动态数据流的贝叶斯增强多尺度联邦学习参考实现。
+  description: Federated learning for dynamic data streams with online prototype updates and adaptive neighborhoods. Bayesian weighting is optional and experimental.
+  description_zh: 面向动态数据流的联邦学习框架，支持在线更新原型和自适应调整邻域。贝叶斯加权为可选实验功能。
 - name: TgNN_2D_singlephase
   details: CAIS 2022 · Python
   description: Research code for Lagrangian dual-based theory-guided neural networks for 2-D single-phase flow.
